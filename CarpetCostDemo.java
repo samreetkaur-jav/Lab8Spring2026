@@ -3,7 +3,7 @@ import java.util.Scanner;
 /**
  * Demo program for CarpetCost and RoomSize classes.
  * @author Samreet Kaur
- * @version 1.0
+ * @version 1.2
  * @since 5/2/2026
  */
 public class CarpetCostDemo {
@@ -12,44 +12,45 @@ public class CarpetCostDemo {
 
         Scanner keyboard = new Scanner(System.in);
 
-        // ===== MASTER ROOM =====
+        String name;
+        double length, width, cost;
+
+        // ===== ROOM 1 =====
         System.out.print("Enter Room Name: ");
-        String name1 = keyboard.nextLine();
+        name = keyboard.nextLine();
 
         System.out.print("Enter room length: ");
-        double length1 = keyboard.nextDouble();
+        length = keyboard.nextDouble();
 
         System.out.print("Enter room width: ");
-        double width1 = keyboard.nextDouble();
+        width = keyboard.nextDouble();
 
         System.out.print("Enter cost per square foot: ");
-        double cost1 = keyboard.nextDouble();
+        cost = keyboard.nextDouble();
 
-        RoomSize temp = new RoomSize(name1, length1, width1);
-        CarpetCost masterRoom = new CarpetCost(temp, cost1);
+        RoomSize temp = new RoomSize(name, length, width);
+        CarpetCost masterRoom = new CarpetCost(temp, cost);
 
         System.out.println(masterRoom);
 
-        // clear buffer (IMPORTANT for nextLine issue)
+        // clear buffer
         keyboard.nextLine();
 
-        // ===== LIVING ROOM =====
+        // ===== ROOM 2 =====
         System.out.print("Enter Room Name: ");
-        String name2 = keyboard.nextLine();
+        name = keyboard.nextLine();
 
         System.out.print("Enter room length: ");
-        double length2 = keyboard.nextDouble();
+        length = keyboard.nextDouble();
 
         System.out.print("Enter room width: ");
-        double width2 = keyboard.nextDouble();
+        width = keyboard.nextDouble();
 
         System.out.print("Enter cost per square foot: ");
-        double cost2 = keyboard.nextDouble();
+        cost = keyboard.nextDouble();
 
-        CarpetCost livingRoom = new CarpetCost(
-                new RoomSize(name2, length2, width2),
-                cost2
-        );
+        CarpetCost livingRoom =
+                new CarpetCost(new RoomSize(name, length, width), cost);
 
         System.out.println(livingRoom);
 

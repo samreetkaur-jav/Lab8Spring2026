@@ -12,7 +12,10 @@ public class RoomSize {
     private double width;
 
     /**
-     * Constructor to initialize a room.
+     * Constructs a RoomSize object with given values.
+     * @param inName name of the room
+     * @param inLen length of the room
+     * @param inWidth width of the room
      */
     public RoomSize(String inName, double inLen, double inWidth) {
         name = inName;
@@ -21,28 +24,30 @@ public class RoomSize {
     }
 
     /**
-     * Copy constructor (required for safe aggregation).
+     * Copy constructor for RoomSize.
+     * @param object2 RoomSize object to copy
      */
     public RoomSize(RoomSize object2) {
-        this.name = object2.name;
-        this.length = object2.length;
-        this.width = object2.width;
+        name = object2.name;
+        length = object2.length;
+        width = object2.width;
     }
 
     /**
-     * Calculates area of the room.
+     * Calculates the area of the room.
+     * @return area of the room
      */
     public double getArea() {
         return length * width;
     }
 
     /**
-     * Returns formatted string of room info.
+     * Returns formatted room details.
+     * @return string representation of room
      */
     public String toString() {
-        return "Room Name: " + name + "\n" +
-               "Length: " + length + "\n" +
-               "Width: " + width + "\n" +
-               "Area: " + String.format("%.2f", getArea()) + "\n";
+        return String.format(
+                "Room Name: %s\nLength: %.1f\nWidth: %.1f\nArea: %.2f\n",
+                name, length, width, getArea());
     }
 }
